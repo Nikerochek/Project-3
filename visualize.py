@@ -28,12 +28,12 @@ def plot_ndvi_dynamics(X: np.ndarray, n_samples: int = 5, title: str = "Дина
 def plot_prediction_vs_actual(y_true: np.ndarray, y_pred: np.ndarray):
     """Факт vs прогноз (срок созревания, дни)."""
     plt.figure(figsize=(6, 5))
-    plt.scatter(y_true, y_pred, alpha=0.7)
+    plt.scatter(y_true, y_pred, alpha=0.7, label="Участки: факт (ось X) vs прогноз (ось Y)")
     mn = min(y_true.min(), y_pred.min())
     mx = max(y_true.max(), y_pred.max())
-    plt.plot([mn, mx], [mn, mx], "k--", label="Идеальный прогноз")
-    plt.xlabel("Фактический срок (дни)")
-    plt.ylabel("Прогнозный срок (дни)")
+    plt.plot([mn, mx], [mn, mx], "k--", label="Идеальный прогноз (факт = прогноз)")
+    plt.xlabel("Фактический срок созревания (дни)")
+    plt.ylabel("Прогнозный срок созревания (дни)")
     plt.title("Срок созревания: факт vs прогноз")
     plt.legend()
     plt.grid(True, alpha=0.3)
